@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-04T15:06:56.913Z",
+  "updatedAt": "2026-10-30T00:00:00.000Z",
   "hero": {
     "eyebrow": "Front-End Developer · System Analyst",
     "title": "Abdul Wafa'",
@@ -123,6 +123,44 @@
         "Figma",
         "UCD",
         "Scrum"
+      ]
+    },
+    {
+      "id": "project-ramu",
+      "title": "RAMU — Raport Murid",
+      "type": "Platform SaaS Pendidikan PAUD",
+      "role": "Full-Stack Developer",
+      "period": "2026",
+      "icon": "MonitorSmartphone",
+      "link": "https://ramu-one.vercel.app",
+      "published": true,
+      "sortOrder": 4,
+      "summary": "Platform SaaS multi-tenant untuk TK/PAUD yang membantu sekolah menyusun, meninjau, menerbitkan, dan membagikan raport murid secara aman.",
+      "context": "RAMU dirancang untuk mengurangi pekerjaan administratif penyusunan raport, sambil menjaga peran guru dan sekolah dalam setiap keputusan penilaian, peninjauan, dan publikasi.",
+      "problem": "Penyusunan raport membutuhkan alur yang rapi, kontrol akses yang jelas, serta cara aman bagi wali untuk menerima raport tanpa menambah beban administrasi sekolah.",
+      "contributions": [
+        "Merancang dan membangun fondasi platform raport multi-tenant untuk kebutuhan sekolah PAUD.",
+        "Mengembangkan alur raport dari draf, pengajuan, peninjauan, persetujuan, hingga publikasi.",
+        "Mendukung pembagian raport terbit kepada wali melalui tautan aman dan PIN.",
+        "Menjaga riwayat versi raport dan audit trail agar proses publikasi dapat ditelusuri."
+      ],
+      "outputs": [
+        "Pengelolaan data sekolah, tahun ajaran, kelas, staf, murid, dan kontak wali.",
+        "Alur penilaian individual dan penerbitan raport yang terstruktur.",
+        "Akses raport hanya-baca yang aman untuk wali murid."
+      ],
+      "result": "RAMU membantu proses raport menjadi lebih terstruktur, aman, dan mudah diakses oleh pihak sekolah maupun wali murid.",
+      "learning": "Project ini memperdalam pemahaman saya tentang perancangan SaaS multi-tenant, alur produk pendidikan, kontrol akses, dan integrasi frontend-backend.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "NestJS",
+        "Fastify",
+        "PostgreSQL",
+        "Redis",
+        "S3-Compatible Storage"
       ]
     }
   ],
