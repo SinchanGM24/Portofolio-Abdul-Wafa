@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-30T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z",
   "hero": {
     "eyebrow": "Front-End Developer · System Analyst",
     "title": "Abdul Wafa'",
@@ -177,6 +177,8 @@
     },
     {
       "id": "edu-brida",
+      "image": "uploads/professional/sertifikat-brida.jpg",
+      "imageAlt": "Sertifikat pelatihan pemrograman BRIDA School Academy",
       "period": "Sep 2022 - Feb 2023",
       "title": "Web Development Trainee",
       "place": "BRIDA School Academy, BRIDA NTB",
@@ -225,6 +227,7 @@
     },
     {
       "id": "activity-data",
+      "document": "uploads/professional/sertifikat-ketua-panitia.pdf",
       "title": "Memasuki Dunia Data: Langkah Awal Menjadi Data Analyst",
       "type": "Kepanitiaan / Leadership",
       "period": "2024",
@@ -241,9 +244,11 @@
     {
       "id": "activity-hmif",
       "title": "Himpunan Mahasiswa Informatika",
-      "type": "Organisasi / Creative Operation",
+      "type": "Anggota Divisi Pemberdayaan Anggota · Universitas Mataram",
       "period": "2023 - 2024",
       "icon": "PenTool",
+      "image": "uploads/professional/sertifikat-hmif-pemda-2024.png",
+      "imageAlt": "Sertifikat Abdul Wafa sebagai anggota Divisi Pemberdayaan Anggota HMIF Universitas Mataram periode 2024",
       "description": "Aktif dalam kegiatan HMIF sebagai anggota dan Koordinator Divisi PDD pada 2023-2024, serta anggota Divisi Pemberdayaan Anggota pada 2024.",
       "details": [
         "Mengelola publikasi, dokumentasi, dan kebutuhan visual untuk berbagai kegiatan.",
@@ -252,6 +257,58 @@
       ],
       "published": true,
       "sortOrder": 3
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-git-github-qa",
+      "image": "uploads/professional/sertifikat-git-github-qa.png",
+      "title": "Git & GitHub Basics for QA Engineers",
+      "issuer": "SoftwareTestPilot",
+      "issued": "Nov 2026",
+      "credentialId": "STP-FC-A84CF574CE",
+      "published": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "cert-intro-test-automation",
+      "image": "uploads/professional/sertifikat-test-automation.png",
+      "title": "Intro to Test Automation",
+      "issuer": "SoftwareTestPilot",
+      "issued": "Nov 2026",
+      "credentialId": "STP-FC-9BB067E894",
+      "published": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "cert-playwright-python",
+      "image": "uploads/professional/sertifikat-playwright.png",
+      "title": "Playwright with Python — Free Foundations",
+      "issuer": "SoftwareTestPilot",
+      "issued": "Nov 2026",
+      "credentialId": "STP-FC-21C096EC92",
+      "published": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "cert-qa-career-basics",
+      "image": "uploads/professional/sertifikat-qa-career.png",
+      "title": "QA Career Basics",
+      "issuer": "SoftwareTestPilot",
+      "issued": "Nov 2026",
+      "credentialId": "STP-FC-7C232BF2F3",
+      "published": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "cert-test-cases-bug-reports",
+      "image": "uploads/professional/sertifikat-test-cases.png",
+      "title": "Writing Test Cases & Bug Reports",
+      "issuer": "SoftwareTestPilot",
+      "issued": "Nov 2026",
+      "credentialId": "STP-FC-E256F0B357",
+      "published": true,
+      "sortOrder": 5
     }
   ],
   "process": [

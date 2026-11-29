@@ -7,7 +7,7 @@ for (const [name, doc] of Object.entries(documents)) {
   if (doc.schemaVersion !== 1) fail(`${name}.json memerlukan schemaVersion 1`);
   if (!doc.updatedAt || Number.isNaN(Date.parse(doc.updatedAt))) fail(`${name}.json memiliki updatedAt tidak valid`);
 }
-const collections = [documents.professional.projects, documents.professional.journey, documents.professional.activities, documents.professional.process, documents.professional.skills, documents.professional.languages, documents.adventure.categories, documents.adventure.journeys, documents.adventure.gallery];
+const collections = [documents.professional.projects, documents.professional.journey, documents.professional.activities, documents.professional.certifications, documents.professional.process, documents.professional.skills, documents.professional.languages, documents.adventure.categories, documents.adventure.journeys, documents.adventure.gallery];
 for (const collection of collections) {
   const ids = new Set();
   for (const item of collection || []) { if (!item.id) fail("item koleksi tanpa ID"); if (ids.has(item.id)) fail(`ID ganda: ${item.id}`); ids.add(item.id); }
