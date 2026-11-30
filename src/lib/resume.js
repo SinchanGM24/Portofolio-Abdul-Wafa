@@ -7,10 +7,10 @@ export async function downloadResume(site, data) {
   let y = 20;
   const clean = value => String(value || "").replace(/[–—]/g, "-").replace(/[‘’]/g, "'").replace(/·/g, "|");
   const ensure = height => { if (y + height > bottom) { pdf.addPage(); y = 20; } };
-  const line = (value, size = 9, bold = false, color = [35, 45, 48]) => {
+  const line = (value, size = 9, bold = false, color = [35, 45, 48], maxWidth = width) => {
     if (!value) return;
     pdf.setFont("helvetica", bold ? "bold" : "normal"); pdf.setFontSize(size); pdf.setTextColor(...color);
-    const lines = pdf.splitTextToSize(clean(value), width);
+    const lines = pdf.splitTextToSize(clean(value), maxWidth);
     for (const text of lines) { ensure(size * .5 + 1); pdf.text(text, margin, y); y += size * .5; }
   };
   const section = title => { ensure(18); y += 4; line(title.toUpperCase(), 11, true, [4, 105, 72]); pdf.setDrawColor(190, 205, 198); pdf.line(margin, y, margin + width, y); y += 5; };
@@ -19,9 +19,22 @@ export async function downloadResume(site, data) {
     details.forEach(detail => line(`- ${detail}`)); y += 3;
   };
 
-  line(site.identity.name, 20, true); line(data.hero.eyebrow, 11, true, [4, 105, 72]);
-  line([site.contact.location, site.contact.email, site.contact.phone].filter(Boolean).join(" | "), 8);
-  line(site.links.github, 8); section("Profil"); line(data.hero.lead); line(data.hero.description);
+  if (site.identity.resumePhoto) {
+    const image = new Image();
+    image.src = `${import.meta.env.BASE_URL}${site.identity.resumePhoto.replace(/^\//, "")}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 400;
+    const ctx = canvas.getContext("2d");
+    ctx.beginPath(); ctx.arc(200, 200, 200, 0, Math.PI * 2); ctx.clip();
+    const size = Math.min(image.naturalWidth, image.naturalHeight);
+    ctx.drawImage(image, (image.naturalWidth - size) / 2, 0, size, size, 0, 0, 400, 400);
+    pdf.addImage(canvas.toDataURL("image/png"), "PNG", 160, 16, 32, 32);
+  }
+  const headerWidth = site.identity.resumePhoto ? 132 : width;
+  line(site.identity.name, 20, true, [35, 45, 48], headerWidth); line(data.hero.eyebrow, 11, true, [4, 105, 72], headerWidth);
+  line([site.contact.location, site.contact.email, site.contact.phone].filter(Boolean).join(" | "), 8, false, [35, 45, 48], headerWidth);
+  line(site.links.github, 8, false, [35, 45, 48], headerWidth); y = Math.max(y, 52); section("Profil"); line(data.hero.lead); line(data.hero.description);
   const journey = published(data.journey).reverse();
   if (journey.length) { section("Pengalaman"); journey.forEach(x => entry(x.title, [x.place, x.period].filter(Boolean).join(" | "), x.description, x.details || [])); }
   const projects = published(data.projects);

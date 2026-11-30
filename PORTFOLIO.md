@@ -13,7 +13,7 @@ Nama: Abdul Wafa'
 Fokus: Frontend Developer  
 Lokasi: Lombok Barat, Nusa Tenggara Barat, Indonesia  
 Telepon: 082339901185  
-Email: f1d022104@student.unram.ac.id  
+Email: abdulwafa904@gmail.com
 GitHub: https://github.com/SinchanGM24
 
 Saya adalah lulusan S1 Teknik Informatika Universitas Mataram yang berfokus pada Front-End Development dan pengembangan sistem informasi berbasis web. Saya memiliki pengalaman mengembangkan antarmuka dengan React, Next.js, TypeScript, dan Tailwind CSS, sekaligus memahami analisis kebutuhan, proses bisnis, alur sistem, CRUD, dan integrasi frontend-backend.
@@ -322,5 +322,5 @@ Hal yang ingin dihindari:
 ## Kontak
 
 Telepon: 082339901185  
-Email: f1d022104@student.unram.ac.id  
+Email: abdulwafa904@gmail.com
 GitHub: https://github.com/SinchanGM24

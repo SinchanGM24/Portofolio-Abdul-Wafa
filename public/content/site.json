@@ -5,10 +5,11 @@
     "name": "Abdul Wafa'",
     "professionalTitle": "Frontend Developer",
     "adventureTitle": "Explorer Lombok",
-    "avatar": "uploads/professional/avatar.png"
+    "avatar": "uploads/professional/avatar.png",
+    "resumePhoto": "uploads/professional/foto-cv.jpg"
   },
   "contact": {
-    "email": "f1d022104@student.unram.ac.id",
+    "email": "abdulwafa904@gmail.com",
     "phone": "082339901185",
     "whatsapp": "6282339901185",
     "location": "Lombok Barat, Nusa Tenggara Barat, Indonesia"
