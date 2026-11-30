@@ -1,0 +1,38 @@
+const published = (items = []) => items.filter(item => item.published !== false).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+
+export async function downloadResume(site, data) {
+  const { jsPDF } = await import("jspdf");
+  const pdf = new jsPDF({ unit: "mm", format: "a4" });
+  const margin = 18, width = 174, bottom = 280;
+  let y = 20;
+  const clean = value => String(value || "").replace(/[–—]/g, "-").replace(/[‘’]/g, "'").replace(/·/g, "|");
+  const ensure = height => { if (y + height > bottom) { pdf.addPage(); y = 20; } };
+  const line = (value, size = 9, bold = false, color = [35, 45, 48]) => {
+    if (!value) return;
+    pdf.setFont("helvetica", bold ? "bold" : "normal"); pdf.setFontSize(size); pdf.setTextColor(...color);
+    const lines = pdf.splitTextToSize(clean(value), width);
+    for (const text of lines) { ensure(size * .5 + 1); pdf.text(text, margin, y); y += size * .5; }
+  };
+  const section = title => { ensure(18); y += 4; line(title.toUpperCase(), 11, true, [4, 105, 72]); pdf.setDrawColor(190, 205, 198); pdf.line(margin, y, margin + width, y); y += 5; };
+  const entry = (title, meta, description, details = []) => {
+    ensure(24); line(title, 10, true); line(meta, 9, false, [90, 105, 110]); line(description);
+    details.forEach(detail => line(`- ${detail}`)); y += 3;
+  };
+
+  line(site.identity.name, 20, true); line(data.hero.eyebrow, 11, true, [4, 105, 72]);
+  line([site.contact.location, site.contact.email, site.contact.phone].filter(Boolean).join(" | "), 8);
+  line(site.links.github, 8); section("Profil"); line(data.hero.lead); line(data.hero.description);
+  const journey = published(data.journey).reverse();
+  if (journey.length) { section("Pengalaman"); journey.forEach(x => entry(x.title, [x.place, x.period].filter(Boolean).join(" | "), x.description, x.details || [])); }
+  const projects = published(data.projects);
+  if (projects.length) { section("Proyek"); projects.forEach(x => entry(x.title, [x.role, x.period].filter(Boolean).join(" | "), x.summary, [...(x.contributions || []), ...(x.link ? [`Tautan: ${x.link}`] : [])])); }
+  const activities = published(data.activities);
+  if (activities.length) { section("Organisasi dan publikasi"); activities.forEach(x => entry(x.title, [x.type, x.period].filter(Boolean).join(" | "), x.description, x.link ? [`Tautan: ${x.link}`] : [])); }
+  const certificates = published(data.certifications);
+  if (certificates.length) { section("Sertifikasi"); certificates.forEach(x => line(`${x.title} | ${x.issuer} | ${x.issued}`, 9)); }
+  const skills = published(data.skills);
+  if (skills.length) { section("Keahlian"); skills.forEach(x => line(`${x.label}: ${(x.items || []).join(", ")}`)); }
+  const languages = published(data.languages);
+  if (languages.length) { section("Bahasa"); languages.forEach(x => line(`${x.name}: ${x.level}`)); }
+  pdf.save("Abdul-Wafa-CV.pdf");
+}
