@@ -93,12 +93,12 @@
       "title": "Sistem Manajemen Distribusi",
       "type": "Business Operation System",
       "role": "Frontend Developer & System Analyst",
-      "period": "Nov 2025 - Sekarang",
+      "period": "Nov 2025 - Sep 2026",
       "icon": "Layers3",
       "published": true,
       "sortOrder": 3,
       "summary": "Sistem distributor berbasis web untuk membantu proses bisnis CV. Pridata Jaya melalui alur dan UI yang terstruktur.",
-      "context": "Project ini masih berjalan dan berfokus pada sistem operasional distributor. Peran saya berkaitan dengan memahami proses bisnis, menyusun alur fitur, dan mengerjakan bagian frontend.",
+      "context": "Project ini berfokus pada sistem operasional distributor. Peran saya berkaitan dengan memahami proses bisnis, menyusun alur fitur, dan mengerjakan bagian frontend.",
       "problem": "Proses bisnis distributor membutuhkan sistem yang sesuai kebutuhan pengguna dan mudah dioperasikan.",
       "contributions": [
         "Menganalisis kebutuhan pengguna dan proses bisnis distribusi bersama stakeholder.",
@@ -172,18 +172,23 @@
       "place": "Universitas Mataram",
       "icon": "GraduationCap",
       "description": "Pembelajaran di bidang pemrograman, basis data, rekayasa perangkat lunak, analisis sistem, perancangan antarmuka, dan pengembangan sistem informasi berbasis web.",
-      "published": true,
+      "published": false,
       "sortOrder": 1
     },
     {
       "id": "edu-brida",
       "image": "uploads/professional/sertifikat-brida.jpg",
       "imageAlt": "Sertifikat pelatihan pemrograman BRIDA School Academy",
-      "period": "Sep 2022 - Feb 2023",
-      "title": "Web Development Trainee",
-      "place": "BRIDA School Academy, BRIDA NTB",
+      "period": "Okt 2022 - Des 2022",
+      "title": "Web Programming Trainee",
+      "place": "Badan Riset dan Inovasi Daerah NTB · BRIDA School Academy",
       "icon": "GraduationCap",
       "description": "Membangun fondasi web development melalui HTML, CSS, JavaScript, PHP, basis data, serta latihan pengembangan aplikasi web.",
+      "details": [
+        "Membuat halaman web menggunakan HTML, CSS, dan JavaScript.",
+        "Mempelajari dasar PHP dan MySQL untuk aplikasi web dinamis.",
+        "Berlatih operasi CRUD, integrasi basis data, dan pengelolaan data sederhana."
+      ],
       "published": true,
       "sortOrder": 2
     },
@@ -194,16 +199,29 @@
       "place": "Biddokkes Polda NTB · AkuSehat",
       "icon": "BriefcaseBusiness",
       "description": "Mengembangkan fitur antrian online, berkolaborasi dengan backend, serta menangani alur autentikasi dan sinkronisasi data dalam proses kerja berbasis Scrum.",
+      "details": [
+        "Mengembangkan halaman pendaftaran antrian klinik dan tampilan pemantauan status antrian pasien.",
+        "Membantu menangani kendala autentikasi dan sinkronisasi data frontend-backend.",
+        "Menyesuaikan antarmuka dengan data backend dan berkolaborasi dalam evaluasi fitur berbasis Scrum.",
+        "Menggunakan Next.js, React, TypeScript, Tailwind CSS, dan Git."
+      ],
       "published": true,
       "sortOrder": 3
     },
     {
       "id": "work-pridata",
-      "period": "Nov 2025 - Sekarang",
+      "period": "Nov 2025 - Sep 2026",
       "title": "Front-End Developer & System Analyst",
       "place": "CV. Pridata Jaya · Sistem Manajemen Distribusi Barang",
       "icon": "BriefcaseBusiness",
       "description": "Menganalisis kebutuhan dan proses bisnis, merancang flow serta antarmuka, lalu mengimplementasikan frontend sistem dengan pendekatan UCD dan Scrum.",
+      "details": [
+        "Menganalisis kebutuhan pengguna dan proses bisnis distribusi bersama stakeholder.",
+        "Menerjemahkan kebutuhan menjadi struktur fitur, alur sistem, dan rancangan antarmuka dengan pendekatan User-Centered Design.",
+        "Mengembangkan halaman dan komponen frontend menggunakan Next.js, React, TypeScript, dan Tailwind CSS.",
+        "Berkolaborasi dengan tim backend untuk menyelaraskan kebutuhan data dan perilaku antarmuka.",
+        "Menggunakan Figma dan Git serta berpartisipasi dalam diskusi, evaluasi, dan dokumentasi kebutuhan melalui Scrum."
+      ],
       "published": true,
       "sortOrder": 4
     }

@@ -115,7 +115,7 @@ Next.js, React, TypeScript, Tailwind CSS, Git, Scrum
 
 Jenis: Business Operation System  
 Role: Frontend Developer & System Analyst  
-Periode: November 2025 - Sekarang
+Periode: November 2025 - September 2026
 
 #### Ringkasan
 
@@ -123,7 +123,7 @@ Sistem Manajemen Distribusi adalah sistem distributor berbasis web untuk membant
 
 #### Konteks Project
 
-Project ini masih berjalan dan berfokus pada sistem operasional distributor. Peran saya berkaitan dengan memahami proses bisnis, menyusun alur fitur, dan mengerjakan bagian frontend.
+Project ini berfokus pada sistem operasional distributor. Peran saya berkaitan dengan memahami proses bisnis, menyusun alur fitur, dan mengerjakan bagian frontend.
 
 #### Masalah
 
@@ -162,9 +162,9 @@ Status: Lulus
 
 Mempelajari pemrograman, basis data, rekayasa perangkat lunak, analisis sistem, perancangan antarmuka, pengembangan aplikasi web, dan pengembangan sistem informasi.
 
-### Web Development Trainee — BRIDA School Academy, BRIDA NTB
+### Web Programming Trainee — Badan Riset dan Inovasi Daerah NTB
 
-Periode: September 2022 - Februari 2023
+Periode: Oktober 2022 - Desember 2022
 
 Membangun fondasi web development melalui HTML, CSS, JavaScript, PHP, basis data, serta latihan pengembangan aplikasi web dari struktur halaman hingga pengelolaan data.
 
@@ -176,7 +176,7 @@ Mengembangkan fitur antrian online, berkolaborasi dengan backend, serta menangan
 
 ### Front-End Developer & System Analyst — CV. Pridata Jaya
 
-Periode: November 2025 - Sekarang
+Periode: November 2025 - September 2026
 
 Menganalisis kebutuhan dan proses bisnis, merancang flow serta antarmuka, lalu mengimplementasikan frontend Sistem Manajemen Distribusi Barang dengan pendekatan UCD dan Scrum.
 
