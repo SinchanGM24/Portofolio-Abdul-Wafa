@@ -185,9 +185,10 @@
       "icon": "GraduationCap",
       "description": "Membangun fondasi web development melalui HTML, CSS, JavaScript, PHP, basis data, serta latihan pengembangan aplikasi web.",
       "details": [
-        "Membuat halaman web menggunakan HTML, CSS, dan JavaScript.",
+        "Membuat halaman web menggunakan HTML, CSS, dan JavaScript melalui latihan pengembangan aplikasi.",
         "Mempelajari dasar PHP dan MySQL untuk aplikasi web dinamis.",
-        "Berlatih operasi CRUD, integrasi basis data, dan pengelolaan data sederhana."
+        "Berlatih operasi CRUD, integrasi basis data, dan pengelolaan data sederhana.",
+        "Memahami hubungan antara antarmuka, logika server, dan basis data dalam aplikasi web."
       ],
       "published": true,
       "sortOrder": 2
@@ -216,10 +217,10 @@
       "icon": "BriefcaseBusiness",
       "description": "Menganalisis kebutuhan dan proses bisnis, merancang flow serta antarmuka, lalu mengimplementasikan frontend sistem dengan pendekatan UCD dan Scrum.",
       "details": [
-        "Menganalisis kebutuhan pengguna dan proses bisnis distribusi bersama stakeholder.",
+        "Menganalisis kebutuhan pengguna dan proses bisnis distribusi bersama stakeholder untuk menentukan fitur sistem.",
         "Menerjemahkan kebutuhan menjadi struktur fitur, alur sistem, dan rancangan antarmuka dengan pendekatan User-Centered Design.",
         "Mengembangkan halaman dan komponen frontend menggunakan Next.js, React, TypeScript, dan Tailwind CSS.",
-        "Berkolaborasi dengan tim backend untuk menyelaraskan kebutuhan data dan perilaku antarmuka.",
+        "Berkolaborasi dengan tim backend untuk menyelaraskan kebutuhan data, perilaku antarmuka, dan alur bisnis sistem.",
         "Menggunakan Figma dan Git serta berpartisipasi dalam diskusi, evaluasi, dan dokumentasi kebutuhan melalui Scrum."
       ],
       "published": true,
