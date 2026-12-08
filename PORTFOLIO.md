@@ -296,7 +296,7 @@ Membantu menghubungkan UI dengan data, autentikasi, atau CRUD sesuai kebutuhan p
 ### Bahasa
 
 - Bahasa Indonesia — Native / Penutur Asli
-- Bahasa Inggris — Intermediate / Menengah
+- Bahasa Inggris — Dasar
 
 ## Positioning Portofolio
 
