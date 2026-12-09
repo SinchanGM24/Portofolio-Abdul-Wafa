@@ -88,14 +88,21 @@ export async function downloadPortfolio(site, data) {
     'project-distribusi': ['Kebutuhan', 'Alur kerja', 'Antarmuka'],
     'project-ramu': ['Penilaian', 'Tinjau raport', 'Bagikan'],
   };
-  const drawDiagram = (project, index, projectImage) => {
+  const drawDiagram = (project, index, projectImage, gallery) => {
     const labels = diagrams[project.id] || ['Kebutuhan', 'Proses', 'Hasil'];
     const artwork = index % 2 === 0 ? characterPlan : characterWork;
     pdf.setFillColor(226, 239, 226); pdf.roundedRect(159, 66, 119, 105, 5, 5, 'F');
     pdf.setFillColor(244, 201, 92); pdf.circle(169, 76, 2, 'F');
     sparkle(270, 76, 2.6); dotGrid(165, 130);
     pdf.setFillColor(152, 198, 163); pdf.circle(269, 135, 3, 'F');
-    if (projectImage) {
+    if (project.gallery?.length) {
+      project.gallery.slice(0, 2).forEach((item, position) => {
+        const x = 163 + position * 57;
+        pdf.setFillColor(255, 255, 255); pdf.roundedRect(x, 71, 53, 55, 2, 2, 'F');
+        if (!contain(gallery[position], x + 2, 73, 49, 51)) txt('Gambar tidak tersedia', x + 3, 99, 7, muted, false, 47);
+        txt(item.caption, x + 1, 132, 7, ink, false, 51);
+      });
+    } else if (projectImage) {
       contain(projectImage, 164, 72, 109, 68);
       if (project.link) pdf.link(164, 72, 109, 68, { url: project.link });
     } else if (artwork) contain(artwork, 176, 70, 85, 72);
@@ -140,19 +147,9 @@ export async function downloadPortfolio(site, data) {
     (project.contributions || []).slice(0, 3).forEach(item => { const height = txt(`- ${item}`, 18, y, 9, ink, false, 128); y += height + 3; });
     txt('TEKNOLOGI', 18, 155, 8, green, true);
     txt((project.stack || []).join('  /  '), 18, 163, 8, muted, false, 128);
-    drawDiagram(project, index, projectImages[index]);
+    drawDiagram(project, index, projectImages[index], galleryImages[index]);
     if (project.link) link('Buka project', project.link, 18, 175, 58);
-    if (project.gallery?.length) {
-      page('Dokumentasi project', n++);
-      txt('Dokumentasi ' + project.title, 18, 36, 18, ink, true, 255);
-      project.gallery.slice(0, 2).forEach((item, position) => {
-        const x = 18 + position * 134;
-        pdf.setFillColor(231, 240, 231); pdf.roundedRect(x, 48, 128, 137, 3, 3, 'F');
-        pdf.setFillColor(255, 255, 255); pdf.roundedRect(x + 3, 51, 122, 95, 2, 2, 'F');
-        if (!contain(galleryImages[index][position], x + 5, 53, 118, 91)) txt('Gambar tidak tersedia', x + 8, 100, 10, muted);
-        txt(item.caption, x + 6, 158, 10, ink, false, 116);
-      });
-    }
+
   });
   for (let i = 0; i < evidence.length; i += 2) {
     page('Bukti & sertifikasi', n++);
