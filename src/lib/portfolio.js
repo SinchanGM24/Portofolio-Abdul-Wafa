@@ -24,8 +24,9 @@ export async function downloadPortfolio(site, data) {
   const projects = published(data.projects), certs = published(data.certifications);
   const activities = published(data.activities), journey = published(data.journey);
   const evidence = [...journey.filter(x => x.image).map(x => ({ title: x.title, subtitle: x.place, image: x.image })), ...activities.filter(x => x.image).map(x => ({ title: x.title, subtitle: x.type, image: x.image })), ...certs.map(x => ({ title: x.title, subtitle: [x.issuer, x.issued].filter(Boolean).join(' | '), image: x.image }))];
-  const [images, illustration, portrait, characterWork, characterPlan, characterProof] = await Promise.all([
+  const [images, projectImages, illustration, portrait, characterWork, characterPlan, characterProof] = await Promise.all([
     Promise.all(evidence.map(x => loadImage(x.image))),
+    Promise.all(projects.map(x => loadImage(x.image))),
     loadImage('uploads/professional/portfolio-illustration.png'),
     loadImage(site.identity.resumePhoto),
     loadImage('uploads/professional/portfolio-character-work.png'),
@@ -86,14 +87,17 @@ export async function downloadPortfolio(site, data) {
     'project-distribusi': ['Kebutuhan', 'Alur kerja', 'Antarmuka'],
     'project-ramu': ['Penilaian', 'Tinjau raport', 'Bagikan'],
   };
-  const drawDiagram = (project, index) => {
+  const drawDiagram = (project, index, projectImage) => {
     const labels = diagrams[project.id] || ['Kebutuhan', 'Proses', 'Hasil'];
     const artwork = index % 2 === 0 ? characterPlan : characterWork;
     pdf.setFillColor(226, 239, 226); pdf.roundedRect(159, 66, 119, 105, 5, 5, 'F');
     pdf.setFillColor(244, 201, 92); pdf.circle(169, 76, 2, 'F');
     sparkle(270, 76, 2.6); dotGrid(165, 130);
     pdf.setFillColor(152, 198, 163); pdf.circle(269, 135, 3, 'F');
-    if (artwork) contain(artwork, 176, 70, 85, 72);
+    if (projectImage) {
+      contain(projectImage, 164, 72, 109, 68);
+      if (project.link) pdf.link(164, 72, 109, 68, { url: project.link });
+    } else if (artwork) contain(artwork, 176, 70, 85, 72);
     else {
       pdf.setFillColor(250, 252, 247); pdf.roundedRect(173, 80, 91, 54, 3, 3, 'F');
       pdf.setFillColor(...green); pdf.roundedRect(173, 80, 91, 9, 3, 3, 'F');
@@ -105,7 +109,7 @@ export async function downloadPortfolio(site, data) {
       pdf.setFillColor(255, 255, 255); pdf.roundedRect(x, 149, 33, 13, 3, 3, 'F');
       txt(label, x + 3, 157, 7, green, true, 28);
     });
-    txt('ILUSTRASI KONSEP', 160, 179, 7, muted, true);
+    txt(projectImage ? (project.link ? 'DOKUMENTASI PROJECT / KLIK UNTUK MEMBUKA' : 'DOKUMENTASI PROJECT') : 'ILUSTRASI KONSEP', 160, 179, 7, muted, true);
   };
   let n = 1;
   page('Profil', n++);
@@ -135,7 +139,7 @@ export async function downloadPortfolio(site, data) {
     (project.contributions || []).slice(0, 3).forEach(item => { const height = txt(`- ${item}`, 18, y, 9, ink, false, 128); y += height + 3; });
     txt('TEKNOLOGI', 18, 155, 8, green, true);
     txt((project.stack || []).join('  /  '), 18, 163, 8, muted, false, 128);
-    drawDiagram(project, index);
+    drawDiagram(project, index, projectImages[index]);
     if (project.link) link('Buka project', project.link, 18, 175, 58);
   });
   for (let i = 0; i < evidence.length; i += 2) {

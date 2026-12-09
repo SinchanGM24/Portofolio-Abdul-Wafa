@@ -52,7 +52,9 @@
         "MySQL",
         "Figma",
         "CRUD"
-      ]
+      ],
+      "image": "uploads/professional/lalotourism-screenshot.png",
+      "imageAlt": "Tangkapan layar situs LaloTourism"
     },
     {
       "id": "project-akusehat",
@@ -123,7 +125,9 @@
         "Figma",
         "UCD",
         "Scrum"
-      ]
+      ],
+      "image": "uploads/professional/distribusi-presentasi.jpg",
+      "imageAlt": "Dokumentasi presentasi Sistem Manajemen Distribusi"
     },
     {
       "id": "project-ramu",
@@ -161,7 +165,9 @@
         "PostgreSQL",
         "Redis",
         "S3-Compatible Storage"
-      ]
+      ],
+      "image": "uploads/professional/ramu-screenshot.png",
+      "imageAlt": "Tangkapan layar situs RAMU"
     }
   ],
   "journey": [
