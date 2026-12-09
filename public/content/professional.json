@@ -126,8 +126,18 @@
         "UCD",
         "Scrum"
       ],
-      "image": "uploads/professional/distribusi-presentasi.jpg",
-      "imageAlt": "Dokumentasi presentasi Sistem Manajemen Distribusi"
+      "image": "uploads/professional/distribusi-login.png",
+      "imageAlt": "Halaman login Sistem Manajemen Distribusi Pridata Jaya",
+      "gallery": [
+        {
+          "image": "uploads/professional/distribusi-presentasi.jpg",
+          "caption": "Presentasi akhir hasil pengembangan Sistem Manajemen Distribusi kepada pihak CV Pridata Jaya."
+        },
+        {
+          "image": "uploads/professional/distribusi-login.png",
+          "caption": "Tampilan halaman login Sistem Manajemen Distribusi Pridata Jaya."
+        }
+      ]
     },
     {
       "id": "project-ramu",

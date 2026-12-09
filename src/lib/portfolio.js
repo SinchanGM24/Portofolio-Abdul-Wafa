@@ -24,9 +24,10 @@ export async function downloadPortfolio(site, data) {
   const projects = published(data.projects), certs = published(data.certifications);
   const activities = published(data.activities), journey = published(data.journey);
   const evidence = [...journey.filter(x => x.image).map(x => ({ title: x.title, subtitle: x.place, image: x.image })), ...activities.filter(x => x.image).map(x => ({ title: x.title, subtitle: x.type, image: x.image })), ...certs.map(x => ({ title: x.title, subtitle: [x.issuer, x.issued].filter(Boolean).join(' | '), image: x.image }))];
-  const [images, projectImages, illustration, portrait, characterWork, characterPlan, characterProof] = await Promise.all([
+  const [images, projectImages, galleryImages, illustration, portrait, characterWork, characterPlan, characterProof] = await Promise.all([
     Promise.all(evidence.map(x => loadImage(x.image))),
     Promise.all(projects.map(x => loadImage(x.image))),
+    Promise.all(projects.map(x => Promise.all((x.gallery || []).map(item => loadImage(item.image))))),
     loadImage('uploads/professional/portfolio-illustration.png'),
     loadImage(site.identity.resumePhoto),
     loadImage('uploads/professional/portfolio-character-work.png'),
@@ -141,6 +142,17 @@ export async function downloadPortfolio(site, data) {
     txt((project.stack || []).join('  /  '), 18, 163, 8, muted, false, 128);
     drawDiagram(project, index, projectImages[index]);
     if (project.link) link('Buka project', project.link, 18, 175, 58);
+    if (project.gallery?.length) {
+      page('Dokumentasi project', n++);
+      txt('Dokumentasi ' + project.title, 18, 36, 18, ink, true, 255);
+      project.gallery.slice(0, 2).forEach((item, position) => {
+        const x = 18 + position * 134;
+        pdf.setFillColor(231, 240, 231); pdf.roundedRect(x, 48, 128, 137, 3, 3, 'F');
+        pdf.setFillColor(255, 255, 255); pdf.roundedRect(x + 3, 51, 122, 95, 2, 2, 'F');
+        if (!contain(galleryImages[index][position], x + 5, 53, 118, 91)) txt('Gambar tidak tersedia', x + 8, 100, 10, muted);
+        txt(item.caption, x + 6, 158, 10, ink, false, 116);
+      });
+    }
   });
   for (let i = 0; i < evidence.length; i += 2) {
     page('Bukti & sertifikasi', n++);
