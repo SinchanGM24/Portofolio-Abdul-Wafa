@@ -17,7 +17,7 @@ async function loadImage(path) {
   } catch { return null; }
 }
 
-export async function downloadPortfolio(site, data) {
+export async function downloadPortfolio(site, data, { includeProfile = true } = {}) {
   const { jsPDF } = await import('jspdf');
   const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
   const W = 297, H = 210, green = [5, 89, 67], ink = [24, 42, 38], muted = [91, 108, 101];
@@ -66,7 +66,7 @@ export async function downloadPortfolio(site, data) {
     txt("ABDUL WAFA'  /  PORTOFOLIO", 16, 13, 8, green, true);
     pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8); pdf.setTextColor(...muted); pdf.text(section.toUpperCase(), 281, 13, { align: 'right' });
     pdf.setDrawColor(215, 226, 219); pdf.line(16, 18, 281, 18);
-    pdf.line(16, 197, 281, 197); txt('PORTOFOLIO  /  FRONT-END & SYSTEM', 16, 203, 7, muted);
+    pdf.line(16, 197, 281, 197); txt('PORTOFOLIO  /  ABDUL WAFA', 16, 203, 7, muted);
     txt(String(number).padStart(2, '0'), 275, 203, 8, green, true);
   };
   const link = (label, url, x, y, width = 65) => {
@@ -129,11 +129,13 @@ export async function downloadPortfolio(site, data) {
   clip(259, 130);
   txt('IDE  >  ALUR  >  ANTARMUKA', 177, 145, 9, green, true);
   txt('Project, proses, dan bukti karya', 177, 154, 8, muted);
-  txt('PORTOFOLIO  /  FRONT-END', 18, 44, 10, green, true);
+  txt('PORTOFOLIO', 18, 44, 10, green, true);
   txt(site.identity.name, 18, 64, 28, ink, true, 132);
-  txt(data.hero.eyebrow, 18, 76, 11, green, true, 132);
-  txt(data.hero.lead, 18, 93, 12, ink, false, 128);
-  txt(data.hero.description, 18, 119, 9, muted, false, 128);
+  if (includeProfile) {
+    txt(data.hero.eyebrow, 18, 76, 11, green, true, 132);
+    txt(data.hero.lead, 18, 93, 12, ink, false, 128);
+    txt(data.hero.description, 18, 119, 9, muted, false, 128);
+  }
   link('GitHub', site.links.github, 18, 169, 42);
   link('Email', `mailto:${site.contact.email}`, 64, 169, 40);
   projects.forEach((project, index) => {

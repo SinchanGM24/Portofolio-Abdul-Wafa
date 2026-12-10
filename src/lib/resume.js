@@ -1,6 +1,6 @@
 const published = (items = []) => items.filter(item => item.published !== false).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
 
-export async function downloadResume(site, data) {
+export async function downloadResume(site, data, { includeProfile = true } = {}) {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
   const margin = 18, width = 174, bottom = 280;
@@ -32,9 +32,9 @@ export async function downloadResume(site, data) {
     pdf.addImage(canvas.toDataURL("image/png"), "PNG", 160, 16, 32, 32);
   }
   const headerWidth = site.identity.resumePhoto ? 132 : width;
-  line(site.identity.name, 20, true, [35, 45, 48], headerWidth); line(data.hero.eyebrow, 11, true, [4, 105, 72], headerWidth);
+  line(site.identity.name, 20, true, [35, 45, 48], headerWidth); if (includeProfile) line(data.hero.eyebrow, 11, true, [4, 105, 72], headerWidth);
   line([site.contact.location, site.contact.email, site.contact.phone].filter(Boolean).join(" | "), 8, false, [35, 45, 48], headerWidth);
-  line(site.links.github, 8, false, [35, 45, 48], headerWidth); y = Math.max(y, 52); section("Profil"); line(data.hero.lead); line(data.hero.description);
+  line(site.links.github, 8, false, [35, 45, 48], headerWidth); y = Math.max(y, 52); if (includeProfile) { section("Profil"); line(data.hero.lead); line(data.hero.description); }
   const journey = published(data.journey).reverse();
   if (journey.length) { section("Pengalaman"); journey.forEach(x => entry(x.title, [x.place, x.period].filter(Boolean).join(" | "), x.description, x.details || [])); }
   const projects = published(data.projects);
