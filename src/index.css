@@ -56,3 +56,5 @@
 .download-status, .download-error { margin: 0 28px 20px; font-size: 14px; }
 .download-error { color: #b42318; }
 @media (max-width: 480px) { .download-dialog { width: 94vw; max-height: 90vh; } .download-dialog-inner { max-height: 90vh; } .download-dialog-header { padding: 22px 20px 16px; } .download-selection { padding: 0 20px 16px; } .download-mode { padding: 0 20px 22px; } .download-footer { padding: 14px 20px; gap: 10px; flex-wrap: wrap; } .download-footer > span { margin-left: auto; } .download-footer > button:last-child { width: 100%; } }
+
+@media (hover: none), (pointer: coarse) { .professional-content::before { background: rgba(248,250,249,.82); } }
