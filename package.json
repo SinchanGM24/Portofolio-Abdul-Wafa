@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "validate:content": "node scripts/validate-content.mjs",
+    "test:playwright": "playwright test",
+    "test:selenium": "mocha --timeout 60000 tests/selenium/**/*.test.js",
     "build": "npm run validate:content && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
@@ -24,10 +26,13 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "fast-glob": "^3.3.2",
+    "mocha": "^12.0.3",
     "postcss": "^8.4.49",
+    "selenium-webdriver": "4.35.0",
     "tailwindcss": "^3.4.14",
     "vite": "^6.0.5"
   }
