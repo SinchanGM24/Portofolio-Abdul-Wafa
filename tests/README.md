@@ -8,4 +8,4 @@ Dokumentasi ini membantu menjalankan pengujian secara bertahap:
 4. Jika menemukan masalah, gunakan [template bug report](docs/bug-report-template.md).
 5. Lihat [catatan hasil pengujian](docs/hasil-pengujian.md) untuk pemeriksaan yang sudah dilakukan.
 
-Folder [`selenium/`](selenium/README.md) dan [`playwright/`](playwright/README.md) masing-masing berisi test otomatis dan panduan menjalankannya. Keduanya memeriksa TC-001 sampai TC-003.
+Folder [`selenium/`](selenium/README.md) dan [`playwright/`](playwright/README.md) masing-masing berisi test otomatis dan panduan menjalankannya. Keduanya memeriksa TC-001–TC-004, TC-006, dan TC-007. TC-006 saat ini gagal karena [BUG-001](docs/bugs/BUG-001-galeri-foto-transparan.md).

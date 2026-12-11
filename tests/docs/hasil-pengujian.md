@@ -39,3 +39,14 @@ HTTP 200 hanya membuktikan server mengirim respons; status tersebut tidak membuk
 - **TC-002:** perpindahan Professional → Adventure → Professional dan URL diperiksa pada ukuran desktop.
 - **TC-003:** kedua perpindahan, URL, tampilan halaman, dan penutupan menu diperiksa pada ukuran mobile. Ini adalah ukuran layar yang disimulasikan dalam browser desktop, bukan pengujian pada ponsel fisik.
 - **Belum diuji dalam sesi ini:** TC-004 sampai TC-012.
+
+## Automation konten dan galeri — 12 Desember 2026
+
+- **Kode aplikasi:** commit `d1b2cdd`, dengan test dan dokumentasi lokal; kode aplikasi tidak diubah.
+- **Lingkungan:** Windows, Node.js `v24.15.0`; Playwright + Chromium `160.0.8195.19` dan Selenium + Edge `158.0.4370.61`, browser desktop headless.
+- **Playwright:** 5 lulus, 1 gagal. **Selenium:** 5 lulus, 1 gagal.
+- **TC-004:** Pass di kedua framework untuk kemunculan heading Project, Pengalaman, Cerita, dan Galeri saat digulir.
+- **TC-006:** Fail di kedua framework. Setelah kategori Bukit dipilih dan kembali ke Semua, sebagian foto tidak terlihat. Lihat [BUG-001](bugs/BUG-001-galeri-foto-transparan.md).
+- **TC-007:** Pass di kedua framework untuk membuka foto pertama dan menutup dialog.
+- **TC-001–TC-003:** lulus kembali di kedua framework. TC-005 dan TC-008–TC-012 belum diuji dalam sesi ini.
+- **Catatan:** TC-006 membandingkan foto dan kategori yang tersedia pada data saat ini. Bila konten galeri berubah, data acuan test perlu ditinjau.
