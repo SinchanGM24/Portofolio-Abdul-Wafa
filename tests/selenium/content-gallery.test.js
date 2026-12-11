@@ -65,6 +65,18 @@ describe("Konten dan galeri", function () {
       await driver.executeScript("arguments[0].scrollIntoView({block:'center'})", photo);
       await driver.wait(until.elementIsVisible(photo), 15_000);
     }
+    await category("Random");
+    await driver.wait(async () => (await driver.findElements(By.css(photoSelector))).length === 2, 15_000);
+    for (const photo of await driver.findElements(By.css(photoSelector))) {
+      await driver.executeScript("arguments[0].scrollIntoView({block:'center'})", photo);
+      await driver.wait(until.elementIsVisible(photo), 15_000);
+    }
+    await category("Semua");
+    await driver.wait(async () => (await driver.findElements(By.css(photoSelector))).length === originalAlts.length, 15_000);
+    for (const photo of await driver.findElements(By.css(photoSelector))) {
+      await driver.executeScript("arguments[0].scrollIntoView({block:'center'})", photo);
+      await driver.wait(until.elementIsVisible(photo), 15_000);
+    }
     assert.deepEqual(await photoAlts(), originalAlts);
   });
 

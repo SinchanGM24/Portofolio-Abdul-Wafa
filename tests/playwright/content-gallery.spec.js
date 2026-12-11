@@ -33,6 +33,20 @@ test("TC-006: filter galeri dan kembalikan semua foto", async ({ page }) => {
   await expect(photos.first().locator("img")).toHaveAttribute("alt", "Pemandangan perbukitan dan laut Lombok saat matahari terbenam");
 
   await gallery.getByRole("button", { name: "Semua", exact: true }).click();
+  await expect(photos).toHaveCount(originalAlts.length);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveCSS("opacity", "1");
+  }
+  await gallery.getByRole("button", { name: "Random", exact: true }).click();
+  await expect(gallery.getByRole("button", { name: "Random", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(photos).toHaveCount(2);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveCSS("opacity", "1");
+  }
+
+  await gallery.getByRole("button", { name: "Semua", exact: true }).click();
   await expect(gallery.getByRole("button", { name: "Semua", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(photos).toHaveCount(originalAlts.length);
   for (const photo of await photos.all()) {
@@ -40,6 +54,17 @@ test("TC-006: filter galeri dan kembalikan semua foto", async ({ page }) => {
     await expect(photo).toHaveCSS("opacity", "1");
   }
   expect(await photos.locator("img").evaluateAll(images => images.map(image => image.alt))).toEqual(originalAlts);
+});
+
+test("foto galeri tetap terlihat tanpa IntersectionObserver", async ({ page }) => {
+  await page.addInitScript(() => { delete window.IntersectionObserver; });
+  await page.goto("./#/adventure");
+  const gallery = page.locator("#galeri");
+  await gallery.getByRole("button", { name: "Bukit", exact: true }).click();
+  await gallery.getByRole("button", { name: "Semua", exact: true }).click();
+  const photos = gallery.locator(".gallery-tile");
+  await expect(photos).toHaveCount(4);
+  for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
 });
 
 test("TC-007: buka dan tutup foto galeri", async ({ page }) => {

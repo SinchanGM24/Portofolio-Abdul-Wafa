@@ -1,6 +1,6 @@
 # BUG-001 — Sebagian foto galeri tidak terlihat setelah kembali ke Semua
 
-- **Status:** Baru; perlu perbaikan dan pengujian ulang.
+- **Status:** Selesai; perbaikan lulus pengujian ulang.
 - **Test case:** TC-006.
 - **Versi aplikasi yang diuji:** commit `d1b2cdd`; skrip pengujian dibuat sebagai perubahan lokal, tanpa mengubah kode aplikasi.
 - **Lingkungan:** Windows, server Vite lokal, browser desktop headless. Direproduksi menggunakan Playwright + Chromium `160.0.8195.19` dan Selenium + Edge `158.0.4370.61`.
@@ -22,4 +22,7 @@
 
 ## Uji ulang
 
-Belum dilakukan. Setelah perbaikan tersedia, jalankan ulang TC-006 di kedua framework dan catat commit serta hasilnya di dokumen hasil pengujian.
+- **Tanggal:** 12 Desember 2026.
+- **Perbaikan:** galeri kembali mengamati foto yang muncul setelah kategori berubah, termasuk saat kembali ke Semua.
+- **Hasil:** TC-006 lulus di Playwright + Chromium dan Selenium + Edge. Playwright juga lulus saat `IntersectionObserver` tidak tersedia.
+- **Cakupan dan lingkungan:** lihat [hasil pengujian](../hasil-pengujian.md). Hasil ini berdasarkan browser desktop headless; perangkat fisik belum diuji.

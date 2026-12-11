@@ -1,6 +1,6 @@
 # Selenium
 
-Test saat ini memeriksa pemuatan profil (`TC-001`), navigasi desktop dan mobile (`TC-002`–`TC-003`), kemunculan konten (`TC-004`), serta filter dan dialog galeri (`TC-006`–`TC-007`). TC-006 diketahui gagal; lihat [BUG-001](../docs/bugs/BUG-001-galeri-foto-transparan.md). Gunakan Node.js 20.19 atau yang lebih baru, npm, dan browser Chrome atau Microsoft Edge.
+Test saat ini memeriksa pemuatan profil (`TC-001`), navigasi desktop dan mobile (`TC-002`–`TC-003`), kemunculan konten (`TC-004`), serta filter dan dialog galeri (`TC-006`–`TC-007`). Perbaikan [BUG-001](../docs/bugs/BUG-001-galeri-foto-transparan.md) sudah diuji ulang. Gunakan Node.js 20.19 atau yang lebih baru, npm, dan browser Chrome atau Microsoft Edge.
 
 1. Di root proyek, jalankan `npm ci`.
 2. Di terminal pertama, jalankan `npm run dev` dan biarkan tetap berjalan.

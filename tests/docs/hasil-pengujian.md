@@ -50,3 +50,11 @@ HTTP 200 hanya membuktikan server mengirim respons; status tersebut tidak membuk
 - **TC-007:** Pass di kedua framework untuk membuka foto pertama dan menutup dialog.
 - **TC-001–TC-003:** lulus kembali di kedua framework. TC-005 dan TC-008–TC-012 belum diuji dalam sesi ini.
 - **Catatan:** TC-006 membandingkan foto dan kategori yang tersedia pada data saat ini. Bila konten galeri berubah, data acuan test perlu ditinjau.
+
+## Uji ulang BUG-001 — 12 Desember 2026
+
+- **Kode yang diuji:** perbaikan lokal di atas commit `c188021`; pengamatan ulang untuk foto galeri ditambahkan saat kategori berubah.
+- **Lingkungan:** Windows, Node.js `v24.15.0`; Playwright + Chromium `160.0.8195.19` dan Selenium + Edge `158.0.4370.61` dalam mode headless.
+- **Hasil:** Playwright **7 lulus**, Selenium **6 lulus**; termasuk TC-006 setelah kembali dari Bukit ke Semua dan setelah memilih kategori Random. Playwright juga memeriksa fallback ketika `IntersectionObserver` tidak tersedia.
+- **Build:** `npm run build` lulus, termasuk validasi konten.
+- **Batasan:** hasil ini tidak mencakup ponsel fisik atau browser selain yang disebutkan.
