@@ -23,6 +23,7 @@
 ## Uji ulang
 
 - **Tanggal:** 12 Desember 2026.
+- **Commit perbaikan:** [`d1f65c4`](https://github.com/SinchanGM24/Portofolio-Abdul-Wafa/commit/d1f65c4).
 - **Perbaikan:** galeri kembali mengamati foto yang muncul setelah kategori berubah, termasuk saat kembali ke Semua.
 - **Hasil:** TC-006 lulus di Playwright + Chromium dan Selenium + Edge. Playwright juga lulus saat `IntersectionObserver` tidak tersedia.
 - **Cakupan dan lingkungan:** lihat [hasil pengujian](../hasil-pengujian.md). Hasil ini berdasarkan browser desktop headless; perangkat fisik belum diuji.
