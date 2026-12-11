@@ -19,3 +19,13 @@
 - **Kendala:** Edge headless gagal memulai proses grafis di lingkungan terbatas. Percobaan berikutnya dengan izin tambahan menghasilkan render parsial, tetapi pemeriksaan ulang tidak menghasilkan keluaran DOM yang dapat dinilai. Ini adalah kendala lingkungan pengujian, bukan bukti bug pada website.
 
 HTTP 200 hanya membuktikan server mengirim respons; status tersebut tidak membuktikan isi dan fungsi halaman sudah benar.
+
+## Automation awal — 12 Desember 2026
+
+- **Kode aplikasi:** commit `5a752a4`, dengan perubahan lokal untuk menambahkan setup dan test automation; aplikasi tidak diubah.
+- **Lingkungan:** Windows, Node.js `v24.15.0`, npm `11.12.1`; server Vite lokal.
+- **TC-001 — Playwright:** **Pass** menggunakan Chromium 160.0.8195.19; halaman Professional, judul profil, dan URL diperiksa. Playwright juga berhasil memulai server secara otomatis.
+- **TC-001 — Selenium:** **Pass** menggunakan Microsoft Edge 158.0.4370.61; halaman Professional, judul profil, dan URL diperiksa. Sebelumnya driver gagal didapatkan dengan Selenium 4.27; percobaan menggunakan 4.35 berhasil.
+- **Build:** `npm run build` lulus setelah dependensi pengujian dipasang.
+- **Cakupan:** ini adalah satu skenario otomatis pada masing-masing framework; TC-002 sampai TC-012 belum dijalankan dalam sesi ini.
+- **Catatan dependensi:** instalasi npm melaporkan 10 temuan audit (5 moderate, 5 high). Pemeriksaan `npm audit --omit=dev --audit-level=high` melaporkan 4 temuan pada pohon dependensi produksi (1 moderate, 3 high). Temuan belum dianalisis dampaknya dan tidak membuktikan kerentanan dapat dieksploitasi pada situs.

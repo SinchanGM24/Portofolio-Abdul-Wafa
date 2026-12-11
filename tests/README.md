@@ -8,4 +8,4 @@ Dokumentasi ini membantu menjalankan pengujian secara bertahap:
 4. Jika menemukan masalah, gunakan [template bug report](docs/bug-report-template.md).
 5. Lihat [catatan hasil pengujian](docs/hasil-pengujian.md) untuk pemeriksaan yang sudah dilakukan.
 
-Folder `selenium/` dan `playwright/` masih berupa tempat awal; dependensi, konfigurasi, dan test otomatis belum dipasang.
+Folder [`selenium/`](selenium/README.md) dan [`playwright/`](playwright/README.md) masing-masing berisi test otomatis pertama dan panduan menjalankannya. Keduanya memeriksa skenario TC-001.
