@@ -1,6 +1,6 @@
 # Selenium
 
-Test pertama (`TC-001`) membuka halaman Professional dan memeriksa profil. Gunakan Node.js 20.19 atau yang lebih baru, npm, dan browser Chrome atau Microsoft Edge.
+Test saat ini memeriksa pemuatan profil (`TC-001`), perpindahan halaman desktop (`TC-002`), serta perpindahan halaman melalui menu mobile (`TC-003`). Gunakan Node.js 20.19 atau yang lebih baru, npm, dan browser Chrome atau Microsoft Edge.
 
 1. Di root proyek, jalankan `npm ci`.
 2. Di terminal pertama, jalankan `npm run dev` dan biarkan tetap berjalan.

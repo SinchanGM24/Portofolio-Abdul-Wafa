@@ -29,3 +29,13 @@ HTTP 200 hanya membuktikan server mengirim respons; status tersebut tidak membuk
 - **Build:** `npm run build` lulus setelah dependensi pengujian dipasang.
 - **Cakupan:** ini adalah satu skenario otomatis pada masing-masing framework; TC-002 sampai TC-012 belum dijalankan dalam sesi ini.
 - **Catatan dependensi:** instalasi npm melaporkan 10 temuan audit (5 moderate, 5 high). Pemeriksaan `npm audit --omit=dev --audit-level=high` melaporkan 4 temuan pada pohon dependensi produksi (1 moderate, 3 high). Temuan belum dianalisis dampaknya dan tidak membuktikan kerentanan dapat dieksploitasi pada situs.
+
+## Automation navigasi — 12 Desember 2026
+
+- **Kode aplikasi:** commit `3d82b0f`, dengan perubahan lokal pada skrip pengujian dan dokumentasi; kode aplikasi tidak diubah.
+- **Lingkungan:** Windows, Node.js `v24.15.0`; Playwright dengan Chromium 160.0.8195.19, Selenium dengan Microsoft Edge 158.0.4370.61.
+- **Hasil Playwright:** **3 lulus** — TC-001, TC-002, dan TC-003.
+- **Hasil Selenium:** **3 lulus** — TC-001, TC-002, dan TC-003.
+- **TC-002:** perpindahan Professional → Adventure → Professional dan URL diperiksa pada ukuran desktop.
+- **TC-003:** kedua perpindahan, URL, tampilan halaman, dan penutupan menu diperiksa pada ukuran mobile. Ini adalah ukuran layar yang disimulasikan dalam browser desktop, bukan pengujian pada ponsel fisik.
+- **Belum diuji dalam sesi ini:** TC-004 sampai TC-012.

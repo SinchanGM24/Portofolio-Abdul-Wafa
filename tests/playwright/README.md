@@ -1,6 +1,6 @@
 # Playwright
 
-Test pertama (`TC-001`) membuka halaman Professional dan memeriksa profil. Gunakan Node.js 20.19 atau yang lebih baru dan npm untuk kompatibilitas dengan dependensi pengujian proyek.
+Test saat ini memeriksa pemuatan profil (`TC-001`), perpindahan halaman desktop (`TC-002`), serta perpindahan halaman melalui menu mobile (`TC-003`). Gunakan Node.js 20.19 atau yang lebih baru dan npm untuk kompatibilitas dengan dependensi pengujian proyek.
 
 1. Di root proyek, jalankan `npm ci`.
 2. Pasang browser pengujian dengan `npx playwright install chromium`.
