@@ -2,8 +2,8 @@ export const documentProfiles = {
   all: {
     label: "Semua peran",
     eyebrow: "Front-End Developer | QA | System Analyst",
-    lead: "Lulusan Teknik Informatika yang berfokus pada pengembangan antarmuka, analisis sistem, dan quality assurance untuk aplikasi web.",
-    description: "Saya mengembangkan antarmuka menggunakan React, Next.js, TypeScript, dan Tailwind CSS. Pengalaman dalam pengembangan front-end dan analisis sistem, serta pembelajaran quality assurance, membantu saya memahami kebutuhan pengguna, alur sistem, implementasi, dan kualitas aplikasi.",
+    lead: "Lulusan Teknik Informatika yang mengembangkan aplikasi web secara bertahap, mulai dari analisis kebutuhan hingga pengujian produk.",
+    description: "Pengalaman dalam analisis sistem membantu saya memahami kebutuhan pengguna dan merancang alur yang sesuai. Saya menerjemahkan hasil analisis menjadi antarmuka menggunakan React, Next.js, TypeScript, dan Tailwind CSS, lalu menerapkan quality assurance untuk membantu memastikan produk memenuhi kebutuhan dan harapan pengguna.",
   },
   frontend: {
     label: "Front-End Developer",
