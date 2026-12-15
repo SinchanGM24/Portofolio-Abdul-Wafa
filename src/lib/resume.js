@@ -11,19 +11,19 @@ export async function downloadResume(site, data, { includeProfile = true } = {})
     if (!value) return;
     pdf.setFont("helvetica", bold ? "bold" : "normal"); pdf.setFontSize(size); pdf.setTextColor(...color);
     const lines = pdf.splitTextToSize(clean(value), maxWidth);
-    const leading = size * .47;
+    const leading = size * .44;
     for (const text of lines) { ensure(leading); pdf.text(text, margin, y); y += leading; }
   };
   const section = title => {
-    ensure(32); y += 3;
+    ensure(26); y += 2;
     line(title.toUpperCase(), 11, true, [4, 105, 72]);
     pdf.setDrawColor(190, 205, 198); pdf.setLineWidth(.2);
     pdf.line(margin, y - 1.5, margin + width, y - 1.5); y += 2;
   };
   const entry = (title, meta, description, details = []) => {
-    ensure(20); line(title, 10, true); line(meta, 9, false, [90, 105, 110]);
+    ensure(16); line(title, 10, true); line(meta, 9, false, [90, 105, 110]);
     if (description) { y += 1; line(description); }
-    details.forEach(detail => line(`- ${detail}`)); y += 3;
+    details.forEach(detail => line(`- ${detail}`)); y += 2;
   };
 
   let hasPhoto = false;
@@ -46,7 +46,13 @@ export async function downloadResume(site, data, { includeProfile = true } = {})
   line(site.identity.name, 20, true, undefined, headerWidth); y += 1;
   if (includeProfile) line(data.hero.eyebrow, 11, true, [4, 105, 72], headerWidth);
   line([site.contact.location, site.contact.email, site.contact.phone].filter(Boolean).join(" | "), 8, false, undefined, headerWidth);
-  line(site.links.github, 8, false, undefined, headerWidth);
+  for (const [label, url] of [["GitHub", site.links.github], ["Portofolio", site.links.portfolio], ["LinkedIn", site.links.linkedin]]) {
+    if (!url) continue;
+    const startY = y;
+    const text = `${label}: ${url}`;
+    line(text, 8, false, undefined, headerWidth);
+    pdf.link(margin, startY - 3, Math.min(headerWidth, pdf.getTextWidth(text)), 4, { url });
+  }
   if (hasPhoto) y = Math.max(y, 52);
   if (includeProfile) { section("Profil"); line([data.hero.lead, data.hero.description].filter(Boolean).join(" ")); }
   const journey = published(data.journey).reverse();
